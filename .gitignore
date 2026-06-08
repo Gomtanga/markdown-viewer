@@ -1,0 +1,27 @@
+# Xcode / Swift
+*.xcworkspace
+*.xcuserdata
+*.xcodeproj/xcuserdata/
+DerivedData/
+.build/
+Packages/
+
+# Build output
+build/MarkdownViewer
+build/MarkdownViewer.app/
+
+# macOS
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Icon generation (intermediate)
+AppIcon.iconset/
+
+# Test files
+test.md
+stress-special.md
+
+# Scripts (keep build.sh, remove helpers)
+gen_icon.swift

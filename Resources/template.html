@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="github-markdown.min.css">
+<script src="marked.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    padding: 32px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    word-wrap: break-word;
+  }
+  .markdown-body {
+    max-width: 880px;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+  .markdown-body pre { border-radius: 8px; }
+  .markdown-body code { font-size: 0.9em; }
+  .markdown-body img { max-width: 100%; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0d1117; }
+  }
+  @media (prefers-color-scheme: light) {
+    body { background: #ffffff; }
+  }
+  /* smooth transition for theme change */
+  body { transition: background 0.3s ease; }
+</style>
+</head>
+<body>
+<article class="markdown-body" id="content"></article>
+<script>
+  const md = {{MARKDOWN_JSON}};
+  document.getElementById('content').innerHTML = marked.parse(md, {
+    breaks: true,
+    gfm: true
+  });
+  // Make external links open in default browser
+  document.querySelectorAll('a[href^="http"]').forEach(function(a) {
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+  });
+</script>
+</body>
+</html>
